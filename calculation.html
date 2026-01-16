@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="shortcut icon" href="favicon.ico" />
+    <title>Document</title>
+
+</head>
+
+<body>
+
+    <h1 id="">Welcome to JavaScript</h1>
+
+    <input type="text" id="demo1" value="">
+    <input type="text" id="demo2" value="">
+    <button onclick="myfunction()">submit</button>
+    <div class="" id="result"></div>
+
+    <!-- <input  type="text" id="name" value="my name">
+    
+    <button onclick="myfunc()" id="demo1">add</button>
+    <div class="" id="result"></div> -->
+
+
+    <!-- <p id="demo1"></p>
+     <div id="result"></div> -->
+
+
+    <script>
+        // function myfunc() {
+        //     let txt = document.getElementById("name").value;
+        //     document.getElementById("result").innerHTML = txt;
+            
+        // }
+
+        // const d = new Date();
+        // document.getElementById('demo1').innerHTML = d;
+    </script>
+    <script>
+        myfunction = () => {
+            let num1 = document.getElementById('demo1').value;
+            let num2 = document.getElementById('demo2').value;
+            num1 = parseFloat(num1);
+            num2 = parseFloat(num2);
+            let number = num1 + num2;
+            document.getElementById("result").innerHTML = number;
+        }
+
+        // function percentage(obtain,total) {
+
+        //     return obtain/total * 100;
+        // }
+
+        // let result = percentage(1000,1100);
+        // document.getElementById("result").innerHTML = result;
+        // console.log(result + " %");
+
+        // function myfunnction(value) {
+        //     console.log(value % 2 == 0 ? "even" : "odd");
+        // }
+        // myfunnction(1221);
+
+        // Table of 2
+        // for (let i = 1; i <= 10; i++) {
+        //     console.log(2 + " x " + i + " = " + i * 2);
+        // };
+
+        // for (let i = 10; i >= 1; i--) {
+        //     console.log(2 + " x " + i + " = " + i * 2);
+        // };
+
+        // let str = "PAkistanChinaindia";
+        // function vowels(str) {
+        //     let vowelstxt = /["aeiou"]/gi
+        //     let vowel = str.match(vowelstxt);
+        //     if (vowel) {
+        //         return vowel
+        //     }
+        // }
+        // const len = vowels(str);
+        // document.getElementById("demo1").innerHTML = len;
+        // console.log(vowels(str));
+
+        // Text = "mujeeb"
+        // console.log(Text[3]);
+
+
+        // max arrray
+
+        // let mujib = [14,10,15,20,30,66,23,10,33];
+        // let minvalue = mujib[0];
+        // // let i;
+
+        // for (i=0; i<9; i++) {
+
+        //   if (mujib[i] < minvalue) {
+        //     minvalue = mujib[i];
+        //   }
+        //   else {
+        //     minvalue = minvalue;
+        //   }
+        // //   document.write(mujib[i] *2);
+        // }
+        // document.write(minvalue);
+
+
+        // let Ali = [14,10,15,20,30,66,23,10,33];
+
+        // let maxvalue = Ali[0];
+
+        // for (i=0; i<9; i++) {
+
+        //   if (Ali[i] > maxvalue) {
+        //     maxvalue = Ali[i];
+        //   }
+        //   else {
+        //     maxvalue = maxvalue;
+        //   }
+        // }
+
+        // document.write(maxvalue);
+
+        // let number = [23,33,322,544,444,733];
+
+        // let maxnum = number[0];
+        // for(let i = 0; i < number.length; i++) {
+        //     if(number[i] > maxnum) {
+        //         maxnum = number[i]
+        //     }
+        //     else {
+        //         maxnum = maxnum
+        //     }
+        // }
+        // document.write(' maxnum = ',maxnum + '<br>')
+
+
+        // function tocelcius(f) {
+        //     let result = (f - 33)*5/9;
+        //     // document.getElementById('result').innerHTML = result
+        //     console.log(result)
+        // }
+        // tocelcius(90);
+
+        // let cars = [    
+        //     {
+        //         'brand': 'toyota',
+        //         'color': 'red',
+        //         'model': '2019',
+        //     },
+        //     {
+        //         'brand': 'carola',
+        //         'color': 'blue',
+        //         'model': '2022',
+        //     },
+        //     {
+        //         'brand': 'civic',
+        //         'color': 'red',
+        //         'model': '2019',
+        //     }
+        // ];
+        // cars.forEach((e)=>{
+        //     console.log(e.brand.toUpperCase())
+        //     console.log(e);
+        //     console.log(cars)
+
+        // })
+
+
+        // const filterArr = [11, 98, 31,44, 23, 944]
+        // function isEven(value) {
+        //     return value % 2 == 0;
+        // }
+        // let filtered = filterArr.filter(isEven);
+        // document.getElementById('result').innerHTML = filtered
+        // console.log(filtered);
+
+        // const numbers = [1, 2, 3, 4];
+        // const doubledAndSquared =
+        //     numbers.map(num => [num * 2, num ** 2]);
+        // console.log(doubledAndSquared);
+
+
+
+
+        // even odd
+
+        // let arr = [3, 23,2333,2,44,33,4, 55, 9, 7, 8,74,55];
+        // let even = [];
+        // let odd = [];
+        // for (let i = 0; i < arr.length; i++) {   
+        //     if (arr[i] % 2 == 0) {
+        //         even.push(arr[i])
+        //     } else if (arr[i] % 2 !== 0) {
+        //         odd.push(arr[i])   
+        //     }
+        // }
+        // console.log(even, odd);
+
+
+
+        // 5
+        // 5x4x3x2x1=120
+        // Factorail of 5 is 120
+
+        // let num = 5;
+        // let result = 1;
+        //  for (let i = num; i > 0; i--) {
+        //    result =  result * i
+
+        //  }
+
+        // document.write('factorial of ' + num + ' is ' + result )
+
+        //  xxxxx
+        // // let num = 15;
+        // let result = 1;
+        //  for (let i = 1; i <= 10; i++) {
+        //    result =  result * i
+
+        //  }
+
+        // document.write(`factorial of 10 is ${result}` )
+
+
+        // let numArray = [1,2,3,5,6,7];
+        // let result = 0;
+        // for (let i = 0; i < numArray.length; i++) {
+
+        //     result = result + numArray[i];
+
+        // }
+        // document.write(result);
+        //24
+
+
+        // let arr = [3, 2, 4, 5, 9, 7, 8];
+        // let arr1 = [];
+        // let arr2 = [];
+        // for (let i = 0; i < 7; i++) {   
+        //     if (arr[i] % 2 == 0) {
+        //         arr1.push(arr[i])
+        //     } else if (arr[i] % 2 !== 0) {
+        //         arr2.push(arr[i])   
+        //     }
+        // }
+        // console.log(arr1, arr2);
+
+        // let arr = [3,2,4,2];
+        // result = 1;
+        // for(let i = 0; i < arr.length; i++){
+        //     result = result * arr[i];
+        // }
+        // console.log(result)
+
+        // var arr = [2, 3, 4, 4, 5, 7, 2, 3, 4, 5, 5];
+        // var result = [];
+        // for (var i = 0; i < arr.length; i++) {
+        //     if (typeof result[arr[i]] === 'undefined') {
+        //         result[arr[i]] = 1;
+        //     }
+        //     else {
+        //         result[arr[i]] = result[arr[i]] + 1;
+        //     }
+        // }
+
+        // // let result = [2, 3, 4, 4];
+        // result[6] = 10;
+
+        // console.log(result);
+
+
+        //2 = 2
+        //3 = 3
+        //4 = 3
+        //5 = 3
+        //7 = 1
+
+        // square of number
+
+        // let arr = [3, 6, 7, 4, 2];
+        // result = [];
+        // for (let i = 0; i < arr.length; i++) {
+        //     result[i] = arr[i] * arr[i]
+        // }
+        // console.log(result)
+
+        // let arr = [9, 6, 2, 10, 3, 8, 7];
+        // let result = [];
+        // let j = 6;
+        // for (let i = 0; i < arr.length; i++) {
+        //     result[j] = arr[i];
+        //     j--;
+        // }
+        // console.log(result);
+
+
+        // let arr = [3,10,9,12,18,4];
+        // let result = [];
+        // for(i = 0; i < arr.length; i++){
+        //     if (arr[i] > arr[i - 1] && arr[i] > arr[i + 1]) {
+        //         result[i] = arr[i]
+        //     }
+        // }
+        // console.log(result)
+
+        //  arr[i] is greater than array [i +1] 
+        // let arr = [13,10,9,12,18,25,3,22,4];
+        // let result = [];
+        // for(i = 0; i < arr.length; i++){
+        //     if (arr[i] > arr[i + 1]) {
+        //         result[i]= arr[i]
+        //     }
+        // }
+        // console.log(result)
+
+        //  arr[i] is greater than array [i -1] 
+        // let arr = [13,10,9,12,18,25,3,22,4];
+        // let result = [];
+        // for(i = 0; i < arr.length; i++){
+        //     if (arr[i] > arr[i - 1]) {
+        //         result[i]= arr[i]
+        //     }
+        // }
+        // console.log(result)
+
+        // let arr = [3,6,1,8];
+        // result = [];
+        // for(i = arr.length-1; i >= 0; i--){
+        //     result[arr.length-1-i] = arr[i]
+        // }
+        // console.log(result)
+
+        // reverse array
+        // let arr = [3,6,1,8]; 
+        // result = [];
+        // for(i=0;i<arr.length;i++){
+        //     result[arr.length-1-i] = arr[i]
+        // }
+        // console.log('reverse arr',result)
+
+        const max = prompt('enter the max number');
+
+        const random = Math.floor(Math.random() * max) + 1;
+        console.log(random);
+        
+        let guess = prompt('guess the number');
+
+        while(true) {
+            if(guess == 'quit') {
+                console.log('user quit');
+                break;
+            }
+
+            if(guess == random) {
+                console.log("you are right! congrats!! random number was",random);
+                break;
+            } else if(guess < random) {
+                guess = prompt("hint : your guess was too small. please try again");
+                break;
+            } else {
+                guess = prompt("hint : your guess was too large. please try again");
+                break;
+            }
+        }
+
+        // // Using ES6 arrow function syntax to define the front_back3 function
+        // const front_back3 = (str) => {
+        //     // Check if the length of str is greater than or equal to 3
+        //     if (str.length >= 3) {
+        //         // Set str_len to 3
+        //         // const str_len = 3;
+        //         // Extract the last three characters of str
+        //         const back = str.substring(str.length - 3);
+        //         // Return the concatenation of back, str, and back
+        //         return back + ' ' + str +  ' ' + back;
+        //     } else {
+        //         // If the length of str is less than 3, return false
+        //         return false;
+        //     }
+        // };
+
+        // // Log the result of calling the front_back3 function with the argument "abc" to the console
+        // console.log(front_back3("abc"));
+
+        // // Log the result of calling the front_back3 function with the argument "ab" to the console
+        // console.log(front_back3("ab"));
+
+        // // Log the result of calling the front_back3 function with the argument "abcd" to the console
+        // console.log(front_back3("abcd"));
+
+        // let str = 'asdfghi'
+        // let result = ''
+        // for (let i = 0; i < str.length - 2; i++) {
+        //     result = str[i] + str[i + 1] + str[i + 2]
+
+        // }
+        // console.log(result.repeat(4));
+
+        let str = 'asdfjkdsfdflm';
+
+        for (let i = 0; i < str.length; i++) {
+            res = str.slice(-3)
+            last3char = res + str.slice(0, str.length - 3)
+        }
+        console.log(last3char)
+
+        // let a = '12sdf34jkljd567wewe';
+
+        // if(a.length % 2 !== 0){
+        //     mid = (a.length + 1) / 2; //asdf
+        //     c = a.slice(mid-2,mid+1); //dfj
+        //     console.log(c);
+        // } else {
+        //     console.log('length is not even and length greater than four');
+            
+        // }
+
+        // function pow(num, power) {
+        //     // console.log(num,power);
+
+        //     if (power == 1) {
+        //         return num;
+        //     }
+        //     // console.log(num * pow(num, power-1),num);
+
+        //     return num * pow(num, power - 1);
+        // }
+
+        // console.log(pow(10, 6));
+
+
+        // function factorial(number) {
+        //     if (number === 1) {
+        //         return 1;
+        //     }
+        //     return number * factorial(number - 1);
+        // }
+        // console.log(factorial(5));
+
+        // let str1 = 'asdf'
+        // let str2 = 'jk'
+        // function myfnc(str1, str2) {
+        //     if (str1.length < str2.length) {
+        //         return str1 + str2.slice(0, str1.length)
+        //     } else if (str1.length > str2.length) {
+        //         return str1.slice(0, str2.length) + str2
+        //     }
+        //     else {
+        //         return str1.concat(str2, 'equal')
+        //     }
+        // }
+        // console.log(myfnc(str1, str2))
+
+
+        // let str = 'Newioswsdf';
+        // let arr = str.slice(0, 3)
+        // let ar1 = str.match(/new/i);
+        // let ar2 = str.match(/ios/i)
+        // for (let i = 0; i < str.length; i++) {
+        //     if (arr == ar1 || ar2) {
+        //         console.log('swat')
+        //     }
+        //     else {
+        //         console.log('')
+        //     }
+        // }
+
+
+
+// To swap the values of a and b in JavaScript, you can do it in two common ways.
+
+// ✅ Method 1: Using a temporary variable
+// let a = 10;
+// let b = 20;
+
+// let temp = a;
+// a = b;
+// b = temp;
+
+// console.log(a); // 20
+// console.log(b); // 10
+
+// ✅ Method 2: Using destructuring (modern & clean)
+// let a = 10;
+// let b = 20;
+
+// [a, b] = [b, a];
+
+// console.log(a); // 20
+// console.log(b); // 10
+
+
+
+
+
+</script>
+</body>
+
+</html>

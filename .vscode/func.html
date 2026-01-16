@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <p id="demo"></p>
+    <p id="demo1"></p>
+    <p id="demo2"></p>
+    <p id="demo3"></p>
+    <p id="demo4"></p>
+
+    <script>
+
+        // sum of three numbers
+
+        function sum(a, b, c) {
+            return a + b + c;
+        }
+        let res = sum(3, 5, 6);
+        document.getElementById("demo").innerHTML = res;
+
+        function percentage(obtain, total) {
+            return obtain / total * 100;
+        }
+        let ans = percentage(939, 1100);
+        document.getElementById("demo1").innerHTML = ans + "%";
+
+        function tocelcius(f) {
+
+            return (5 / 9) * (f - 32);
+
+        }
+        let value = tocelcius(77);
+        document.getElementById("demo2").innerHTML = value;
+
+
+        function square(number) {
+
+            return number * number;
+        }
+
+        let num = square(3);
+        // console.log(num);
+        document.getElementById('demo3').innerHTML = num;
+
+
+        function factorial(n) {
+
+            return n < 2 ? 1 : n * factorial(n - 1);
+
+        };
+        console.log(factorial(4));
+
+        let fact = factorial(4);
+        document.getElementById('demo4').innerHTML = fact;
+        
+    </script>
+</body>
+
+</html>

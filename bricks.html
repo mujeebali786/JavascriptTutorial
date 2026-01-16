@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        text-align: center;
+    }
+</style>
+
+<body>
+    <canvas id="canvas" width="400" height="500" style="border: 2px solid black;"></canvas>
+
+    <script>
+        let canvas = document.getElementById('canvas');
+        let ctx = canvas.getContext('2d');
+        const paddle_Width = 110;
+        const paddle_Height = 17;
+        const paddle_margin_top = 23;
+        const ball_radius = 10;
+        const brick_Width = 71;
+        const brick_height = 20;
+        const brickRowCount = 3;
+        const brickColumnCount = 5;
+        const brickOffsetleft = 9;
+        const brickOffsettop = 415;
+        const brickpadding = 6;
+        let leftArrow = false;
+        let rightArrow = false;
+        let life = 1;
+        let score = 0;
+        let paddleX = (canvas.width - paddle_Width)/2;
+
+        const paddle = {
+            x: canvas.width / 2 - paddle_Width / 2,
+            y: paddle_margin_top,
+            width: paddle_Width,
+            height: paddle_Height,
+            dx: 5,
+        };
+
+        function drawpaddle() {
+            ctx.beginPath();
+            ctx.fillStyle = 'pink';
+            ctx.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+            ctx.strokeStyle = 'purple';
+            ctx.strokeRect(paddle.x, paddle.y, paddle.width, paddle.height);
+            ctx.closePath();
+        };
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") {
+                leftArrow = true;
+            } else if (e.key === "ArrowRight") {
+                rightArrow = true;
+            }
+        });
+
+        document.addEventListener("keyup", function (e) {
+            if (e.key === "ArrowLeft") {
+                leftArrow = false;
+            } else if (e.key === "ArrowRight") {
+                rightArrow = false;
+            }
+        });
+
+        function movePaddle() {
+            if (rightArrow && paddle.x + paddle.width < canvas.width) {
+                paddle.x += paddle.dx;
+            } else if (leftArrow && paddle.x > 0) {
+                paddle.x -= paddle.dx;
+            }
+        };
+
+        const ball = {
+            x: canvas.width / 2,
+            y: paddle.y + paddle.height + ball_radius + 3,
+            radius: ball_radius,
+            dx: 4 * (Math.random() * 2 - 1),
+            dy: 4,
+        };
+
+        function drawBall() {
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
+            ctx.fillStyle = 'orange';
+            ctx.fill();
+            ctx.strokeStyle = 'yellow';
+            ctx.stroke();
+            ctx.closePath();
+        };
+
+        function moveBall() {
+            ball.x += ball.dx;
+            ball.y += ball.dy;
+        };
+
+        function ballWallCollision() {
+            if (ball.x + ball.radius > canvas.width || ball.x - ball.radius < 0) {
+                ball.dx = -ball.dx;
+            }
+            if (ball.y + ball.radius > canvas.height) {
+                ball.dy = -ball.dy;
+            }
+            if (ball.y + ball.radius > paddle.y && ball.y - ball.radius < paddle.y + paddle.height && ball.x > paddle.x && ball.x < paddle.x + paddle.width) {
+                ball.dy = -ball.dy;
+            }
+            if (ball.y + ball.radius < 0) {
+                life--;
+            }
+            if (!life) {
+                document.location.reload();
+            }
+        };
+
+        let bricks = [];
+        for (let c = 0; c < brickColumnCount; c++) {
+            bricks[c] = [];
+            for (let r = 0; r < brickRowCount; r++) {
+                bricks[c][r] = { x: 0, y: 0, status: 1 };
+            }
+        };
+
+        function drawBricks() {
+            for (let c = 0; c < brickColumnCount; c++) {
+                for (r = 0; r < brickRowCount; r++) {
+                    if (bricks[c][r].status == 1) {
+                        bricksX = c * (brick_Width + brickpadding) + brickOffsetleft;
+                        bricksY = r * (brick_height + brickpadding) + brickOffsettop;
+                        bricks[c][r].x = bricksX;
+                        bricks[c][r].y = bricksY;
+                        ctx.beginPath();
+                        ctx.rect(bricksX, bricksY, brick_Width, brick_height);
+                        ctx.fillStyle = "blue";
+                        ctx.fill();
+                        ctx.closePath();
+                    }
+                }
+            }
+        };
+
+        function collisionDetection() {
+            for (let c = 0; c < brickColumnCount; c++) {
+                for (let r = 0; r < brickRowCount; r++) {
+                    let b = bricks[c][r];
+                    if (b.status == 1) {
+                        let bricksX = b.x;
+                        let bricksY = b.y;
+
+                        if (ball.x > bricksX && ball.x < bricksX + brick_Width && ball.y > bricksY && ball.y < bricksY + brick_height) {
+                            ball.dy = -ball.dy;
+                            b.status = 0;
+                            score++;
+                            if (score == brickColumnCount * brickRowCount) {
+                                alert("You Win");
+                                document.location.reload();
+                            }
+                        }
+                    }
+                }
+            }
+        };
+
+        function drawScore() {
+            ctx.font = "16px Arial";
+            ctx.fillStyle = "black";
+            ctx.fillText("score: " + score, 6, 18);
+        };
+
+        document.addEventListener("mousemove", mouseMoveHandler, false);
+
+        function mouseMoveHandler(e) {
+            const relativeX = e.clientX - canvas.offsetLeft;
+            if (relativeX > 0 && relativeX < canvas.width) {
+                paddle.x = relativeX - paddle_Width / 2;
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawpaddle();
+            drawBall();
+            drawBricks();
+            collisionDetection();
+            movePaddle();
+            moveBall();
+            ballWallCollision();
+            drawScore();
+            requestAnimationFrame(draw);
+        };
+
+        draw();
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Carousel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url(https://www.yellowcabtrenton.com/img/slider_photo/slide1.jpg) no-repeat center center fixed;
+            background-size: cover;
+            /* background: url(); */
+            color: rgb(175, 9, 23);
+            text-align: center;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+        #carousel {
+            font-size: 2em;
+            width: 80%;
+            max-width: 600px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="carousel">jjjj</div>
+
+<script>
+    const texts = [
+        "Welcome to our website!",
+        "Enjoy our services.",
+        "Contact us for more information.",
+        "Follow us on social media."
+    ];
+
+    let currentIndex = 0;
+
+    function changeText() {
+        const carousel = document.getElementById('carousel');
+        carousel.textContent = texts[currentIndex];
+        currentIndex = (currentIndex + 1) % texts.length;
+    }
+
+    changeText();  // Initialize with the first text
+    setInterval(changeText, 3000);  // Change text every 3 seconds
+</script>
+
+</body>
+</html>

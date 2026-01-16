@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input style="outline: none;" type="text" id="demo" >
+    
+ 
+
+     <script>
+            let cars = [
+            {
+                'brand': 'toyota',
+                'color': 'red',
+                'model': '2019',
+            },
+            {
+                'brand': 'carola',
+                'color': 'blue',
+                'model': '2022',
+            },
+            {
+                'brand': 'civic',
+                'color': 'red',
+                'model': '2019',
+            }
+        ];
+
+        const newcar = cars.filter((car) => {
+           return  car.color == 'red'
+           
+        });
+        console.log(newcar)
+
+
+
+
+
+        let inputVariable = document.getElementById('demo');
+        inputVariable.addEventListener("input", (e) => {
+           
+            console.log(e.target.value);
+            if (e.target.value.length <= 8) {
+                
+                inputVariable.style.borderColor = 'red';
+                inputVariable.style.borderStyle = 'solid'
+            } else {
+                inputVariable.style.borderColor = 'green'
+                inputVariable.style.borderStyle = 'solid'
+ 
+            }   
+
+        });
+
+
+
+
+    </script>
+</body>
+</html>

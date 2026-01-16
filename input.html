@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select and Display Image</title>
+</head>
+<body>
+    <h1>Select an Image</h1>
+    <input type="text" name="username" minlength="3" maxlength="10" required>
+    <br><br>
+    <!-- File input to select image -->
+    <input type="file" id="imageInput" accept="image/*">
+    <br><br>
+    <!-- Image element to display the selected image -->
+    <img id="imageDisplay" src="" alt="Selected Image" style="max-width: 300px; display: none;">
+
+    <script>
+        // Get the file input and image display elements
+        const imageInput = document.getElementById('imageInput');
+        const imageDisplay = document.getElementById('imageDisplay');
+
+        // Listen for file input change event
+        imageInput.addEventListener('change', function(event) {
+            // Check if a file is selected
+            if (event.target.files && event.target.files[0]) {
+                // Create a FileReader object
+                const reader = new FileReader();
+
+                // Set the onload event to display the image
+                reader.onload = function(e) {
+                    // Set the src of the image element to the file's data URL
+                    imageDisplay.src = e.target.result;
+                    // Display the image
+                    imageDisplay.style.display = 'block';
+                };
+
+                // Read the selected file as a Data URL
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        });
+    </script>   
+</body>
+</html>
+
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input  type="text" id="name" value="">
+    
+    <button onclick="myfunc()" id="demo1">add</button>
+    <div class="" id="result"></div>
+    
+    <script>
+         function myfunc(){
+           let txt = document.getElementById("name").value;
+           document.getElementById("result").innerHTML += txt;
+        }
+    </script>
+</body>
+</html> -->

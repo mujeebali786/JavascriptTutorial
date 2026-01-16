@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <input type="text" name="firstname" id="first-name">
+        <input type="text" name="lastname" id="last-name">
+        <input type="button" name="btn" value="Submit" id="btn">
+    </div>
+    <div>
+        <table>
+            <tr>
+                <td>First Name</td>
+                <td>Last Name</td>
+            </tr>
+            <tr>
+                <td id="first-name-col"></td>
+                <td id="last-name-col"></td>
+            </tr>
+        </table>
+    </div>
+
+    <script>
+
+        let students = [
+            {
+                first_name: "mujeeb",
+                last_name: "ali"
+            },
+            {
+                first_name: "sohail",
+                last_name: "ahmed"
+            },
+            {
+                first_name: "muzammil",
+                last_name: "adil"
+            },
+            {
+                first_name: "ammar",
+                last_name: "saqib"
+            },
+            {
+                first_name: "mughaira",
+                last_name: "khan"
+            },
+
+        ];
+
+        let fne = document.getElementById("first-name");
+        let lne = document.getElementById("last-name");
+        let submitbtn = document.getElementById("btn");
+
+        // console.log(students[1].first_name);
+        students.forEach(student => {
+            // console.log(student);
+        });
+
+
+        fne.addEventListener('change', (event) => {
+            // console.log(fne.value, 'jkljklj');
+        });
+        fne.addEventListener('click', (event) => {
+            // console.log(fne.id);
+        });
+        lne.addEventListener('change', (event) => {
+            // console.log(lne.value);
+        });
+        submitbtn.addEventListener('click', (event) => {
+            createRecord();
+        });
+
+        function createRecord() {
+            let firstName = fne.value;
+            let lastName = lne.value;
+
+            document.getElementById('first-name-col').innerHTML = firstName;
+            document.getElementById('last-name-col').innerHTML = lastName;
+
+            console.log(firstName + ' ' + lastName);
+        }
+
+
+
+
+
+    </script>
+</body>
+
+</html>
+
+
+<!-- <!DOCTYPE html>
+<html>
+<body>
+
+<div id="example-div" style="padding: 20px;">
+    Hello <span style="display: none;">Hidden Text</span>
+    <strong>World</strong>!
+</div>
+
+<script>
+    const element = document.getElementById("example-div");
+    console.log(element.innerText);
+    console.log(element.innerHTML);
+</script>
+
+</body>
+</html> -->
